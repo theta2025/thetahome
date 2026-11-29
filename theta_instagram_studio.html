@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>THETA Studio 9.4 · Social · RAW · Video</title>
+<title>THETA Studio 9.5 · Social · RAW · Video</title>
 <meta name="theme-color" content="#17193d" />
 <style>
 @font-face{
@@ -153,7 +153,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 
 <div id="thetaHubLauncher">
   <section class="hub-home">
-    <div class="hub-top"><div class="hub-brand">THETA STUDIO<small>PHOTO · RAW · VIDEO</small></div><div style="font-size:9px;letter-spacing:.15em;color:#c5d3e8;font-weight:900" data-studio-version>V9.4 · FESTIVAL TOOLKIT</div></div>
+    <div class="hub-top"><div class="hub-brand">THETA STUDIO<small>PHOTO · RAW · VIDEO</small></div><div style="font-size:9px;letter-spacing:.15em;color:#c5d3e8;font-weight:900" data-studio-version>V9.5 · FESTIVAL TOOLKIT</div></div>
     <div class="hub-title"><h1>COSA<br>CREIAMO?</h1><p>Un unico accesso per il Social Studio, la conversione RAW in batch e il nuovo editor video. Tutto lavora localmente nel browser: i file restano sul dispositivo salvo le librerie tecniche necessarie.</p></div>
     <div class="hub-grid">
       <button class="hub-card" data-open-workspace="editor"><span class="hub-no">01 · SOCIAL</span><h2>SOCIAL<br>STUDIO</h2><p>L’editor foto e caroselli costruito finora, con Story 3 foto, color, texture, preset, maschere e motion.</p><span class="go">APRI EDITOR →</span></button>
@@ -994,7 +994,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 <script id="thetaHubScript">
 (() => {
   const $h=s=>document.querySelector(s), $$h=s=>[...document.querySelectorAll(s)];
-  const THETA_STUDIO_VERSION='9.4';
+  const THETA_STUDIO_VERSION='9.5';
   document.title=`THETA Studio ${THETA_STUDIO_VERSION} · Social · RAW · Video`;
   document.querySelectorAll('[data-studio-version]').forEach(el=>el.textContent=`V${THETA_STUDIO_VERSION} · FESTIVAL TOOLKIT`);
   const RAW_EXT=new Set(['arw','dng','cr2','cr3','nef','rw2','orf','raf','raw']);
@@ -1092,7 +1092,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
   function downloadBlob(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2500)}
 
   // ================= RAW CONVERTER =================
-  let rawQueue=[],rawLogo=null,rawSelected=0;
+  let rawQueue=[],rawLogo=null,rawLogoPreviewURL='',rawSelected=0;
   const rawGradeDefault=()=>({exposure:0,highlights:0,shadows:0,blacks:0,contrast:0,saturation:0,temperature:0});
   function imgToCanvas(im,maxSide=0){const sw=im.naturalWidth||im.width,sh=im.naturalHeight||im.height,k=maxSide?Math.min(1,maxSide/Math.max(sw,sh)):1,c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
   function cloneCanvas(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);return c}
@@ -1141,7 +1141,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
   function rawLogoUi(file=null,msg='',isError=false){
     const st=$h('#rawLogoStatus'),wrap=$h('#rawLogoPreviewWrap'),prev=$h('#rawLogoPreview');
     if(st){st.style.display=msg?'block':'none';st.textContent=msg;st.style.background=isError?'#fff0ef':'#eef0f6';st.style.color=isError?'#a92e25':'#333788'}
-    if(rawLogo&&wrap&&prev){wrap.style.display='flex';try{prev.src=rawLogo.src||''}catch{}}
+    if(rawLogo&&wrap&&prev){wrap.style.display='flex';if(rawLogoPreviewURL)prev.src=rawLogoPreviewURL;else prev.removeAttribute('src')}
     else if(wrap){wrap.style.display='none';if(prev)prev.removeAttribute('src')}
     const picker=$h('#rawLogoPicker');if(picker&&file)picker.querySelector('small').textContent=file.name
   }
@@ -1152,16 +1152,17 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
     rawLogoUi(null,'Carico '+file.name+'…');
     try{
       rawLogo=await loadRawLogoMobileSafe(file);
+      rawLogoPreviewURL=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(String(fr.result||''));fr.onerror=()=>reject(fr.error||new Error('Anteprima logo non disponibile'));fr.readAsDataURL(file)});
       $h('#rawLogoOn').checked=true;
       rawLogoUi(file,'Logo caricato · '+file.name);
       renderRawInstagram();
     }catch(err){
       console.error('RAW logo',err);
-      rawLogo=null;$h('#rawLogoOn').checked=false;
+      rawLogo=null;rawLogoPreviewURL='';$h('#rawLogoOn').checked=false;
       rawLogoUi(file,'Logo non leggibile: '+readableError(err,'formato non supportato'),true);
     }
   });
-  $h('#rawLogoRemove').onclick=()=>{rawLogo=null;$h('#rawLogoOn').checked=false;rawLogoInput.value='';rawLogoUi(null,'Logo rimosso.');const p=$h('#rawLogoPicker')?.querySelector('small');if(p)p.textContent='PNG · WEBP · JPG · SVG';renderRawInstagram()};
+  $h('#rawLogoRemove').onclick=()=>{rawLogo=null;rawLogoPreviewURL='';$h('#rawLogoOn').checked=false;rawLogoInput.value='';rawLogoUi(null,'Logo rimosso.');const p=$h('#rawLogoPicker')?.querySelector('small');if(p)p.textContent='PNG · WEBP · JPG · SVG';renderRawInstagram()};
   $h('#rawLogoSize').addEventListener('input',e=>$h('#rawLogoSizeOut').textContent=e.target.value+'%');$h('#rawLogoOpacity').addEventListener('input',e=>$h('#rawLogoOpacityOut').textContent=e.target.value+'%');
   function scaledCanvas(src,maxSide=0){if(!maxSide||Math.max(src.width,src.height)<=maxSide)return src;const k=maxSide/Math.max(src.width,src.height),c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
   function applyLogo(c){if(!$h('#rawLogoOn').checked||!rawLogo)return;const x=c.getContext('2d'),pct=+$h('#rawLogoSize').value/100,op=+$h('#rawLogoOpacity').value/100,w=c.width*pct,h=w/rawLogo.width*rawLogo.height,pad=c.width*.028,pos=$h('#rawLogoPos').value;let px=pad,py=pad;if(pos.includes('right'))px=c.width-pad-w;if(pos.includes('bottom'))py=c.height-pad-h;if(pos==='bottom-center')px=(c.width-w)/2;x.save();x.globalAlpha=op;x.drawImage(rawLogo,px,py,w,h);x.restore()}
