@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>THETA Studio 9.5 · Social · RAW · Video</title>
+<title>THETA Studio 9.6 · Social · RAW · Video</title>
 <meta name="theme-color" content="#17193d" />
 <style>
 @font-face{
@@ -153,7 +153,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 
 <div id="thetaHubLauncher">
   <section class="hub-home">
-    <div class="hub-top"><div class="hub-brand">THETA STUDIO<small>PHOTO · RAW · VIDEO</small></div><div style="font-size:9px;letter-spacing:.15em;color:#c5d3e8;font-weight:900" data-studio-version>V9.5 · FESTIVAL TOOLKIT</div></div>
+    <div class="hub-top"><div class="hub-brand">THETA STUDIO<small>PHOTO · RAW · VIDEO</small></div><div style="font-size:9px;letter-spacing:.15em;color:#c5d3e8;font-weight:900" data-studio-version>V9.6 · FESTIVAL TOOLKIT</div></div>
     <div class="hub-title"><h1>COSA<br>CREIAMO?</h1><p>Un unico accesso per il Social Studio, la conversione RAW in batch e il nuovo editor video. Tutto lavora localmente nel browser: i file restano sul dispositivo salvo le librerie tecniche necessarie.</p></div>
     <div class="hub-grid">
       <button class="hub-card" data-open-workspace="editor"><span class="hub-no">01 · SOCIAL</span><h2>SOCIAL<br>STUDIO</h2><p>L’editor foto e caroselli costruito finora, con Story 3 foto, color, texture, preset, maschere e motion.</p><span class="go">APRI EDITOR →</span></button>
@@ -994,7 +994,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 <script id="thetaHubScript">
 (() => {
   const $h=s=>document.querySelector(s), $$h=s=>[...document.querySelectorAll(s)];
-  const THETA_STUDIO_VERSION='9.5';
+  const THETA_STUDIO_VERSION='9.6';
   document.title=`THETA Studio ${THETA_STUDIO_VERSION} · Social · RAW · Video`;
   document.querySelectorAll('[data-studio-version]').forEach(el=>el.textContent=`V${THETA_STUDIO_VERSION} · FESTIVAL TOOLKIT`);
   const RAW_EXT=new Set(['arw','dng','cr2','cr3','nef','rw2','orf','raf','raw']);
@@ -1092,7 +1092,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
   function downloadBlob(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2500)}
 
   // ================= RAW CONVERTER =================
-  let rawQueue=[],rawLogo=null,rawLogoPreviewURL='',rawSelected=0;
+  let rawQueue=[],rawLogo=null,rawLogoCanvas=null,rawLogoPreviewURL='',rawSelected=0;
   const rawGradeDefault=()=>({exposure:0,highlights:0,shadows:0,blacks:0,contrast:0,saturation:0,temperature:0});
   function imgToCanvas(im,maxSide=0){const sw=im.naturalWidth||im.width,sh=im.naturalHeight||im.height,k=maxSide?Math.min(1,maxSide/Math.max(sw,sh)):1,c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
   function cloneCanvas(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);return c}
@@ -1152,20 +1152,21 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
     rawLogoUi(null,'Carico '+file.name+'…');
     try{
       rawLogo=await loadRawLogoMobileSafe(file);
+      rawLogoCanvas=document.createElement('canvas');rawLogoCanvas.width=rawLogo.naturalWidth||rawLogo.width||1;rawLogoCanvas.height=rawLogo.naturalHeight||rawLogo.height||1;rawLogoCanvas.getContext('2d').drawImage(rawLogo,0,0,rawLogoCanvas.width,rawLogoCanvas.height);
       rawLogoPreviewURL=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(String(fr.result||''));fr.onerror=()=>reject(fr.error||new Error('Anteprima logo non disponibile'));fr.readAsDataURL(file)});
       $h('#rawLogoOn').checked=true;
       rawLogoUi(file,'Logo caricato · '+file.name);
       renderRawInstagram();
     }catch(err){
       console.error('RAW logo',err);
-      rawLogo=null;rawLogoPreviewURL='';$h('#rawLogoOn').checked=false;
+      rawLogo=null;rawLogoCanvas=null;rawLogoPreviewURL='';$h('#rawLogoOn').checked=false;
       rawLogoUi(file,'Logo non leggibile: '+readableError(err,'formato non supportato'),true);
     }
   });
-  $h('#rawLogoRemove').onclick=()=>{rawLogo=null;rawLogoPreviewURL='';$h('#rawLogoOn').checked=false;rawLogoInput.value='';rawLogoUi(null,'Logo rimosso.');const p=$h('#rawLogoPicker')?.querySelector('small');if(p)p.textContent='PNG · WEBP · JPG · SVG';renderRawInstagram()};
-  $h('#rawLogoSize').addEventListener('input',e=>$h('#rawLogoSizeOut').textContent=e.target.value+'%');$h('#rawLogoOpacity').addEventListener('input',e=>$h('#rawLogoOpacityOut').textContent=e.target.value+'%');
+  $h('#rawLogoRemove').onclick=()=>{rawLogo=null;rawLogoCanvas=null;rawLogoPreviewURL='';$h('#rawLogoOn').checked=false;rawLogoInput.value='';rawLogoUi(null,'Logo rimosso.');const p=$h('#rawLogoPicker')?.querySelector('small');if(p)p.textContent='PNG · WEBP · JPG · SVG';renderRawInstagram()};
+  $h('#rawLogoSize').addEventListener('input',e=>{$h('#rawLogoSizeOut').textContent=e.target.value+'%';if($h('#rawInstagramModal').classList.contains('show'))renderRawInstagram()});$h('#rawLogoOpacity').addEventListener('input',e=>{$h('#rawLogoOpacityOut').textContent=e.target.value+'%';if($h('#rawInstagramModal').classList.contains('show'))renderRawInstagram()});$h('#rawLogoPos').addEventListener('change',()=>{if($h('#rawInstagramModal').classList.contains('show'))renderRawInstagram()});$h('#rawLogoOn').addEventListener('change',()=>{if($h('#rawInstagramModal').classList.contains('show'))renderRawInstagram()});
   function scaledCanvas(src,maxSide=0){if(!maxSide||Math.max(src.width,src.height)<=maxSide)return src;const k=maxSide/Math.max(src.width,src.height),c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
-  function applyLogo(c){if(!$h('#rawLogoOn').checked||!rawLogo)return;const x=c.getContext('2d'),pct=+$h('#rawLogoSize').value/100,op=+$h('#rawLogoOpacity').value/100,w=c.width*pct,h=w/rawLogo.width*rawLogo.height,pad=c.width*.028,pos=$h('#rawLogoPos').value;let px=pad,py=pad;if(pos.includes('right'))px=c.width-pad-w;if(pos.includes('bottom'))py=c.height-pad-h;if(pos==='bottom-center')px=(c.width-w)/2;x.save();x.globalAlpha=op;x.drawImage(rawLogo,px,py,w,h);x.restore()}
+  function applyLogo(c){if(!$h('#rawLogoOn').checked||(!rawLogoCanvas&&!rawLogo))return;const src=rawLogoCanvas||rawLogo,sw=src.width||src.naturalWidth||1,sh=src.height||src.naturalHeight||1,x=c.getContext('2d'),pct=+$h('#rawLogoSize').value/100,op=+$h('#rawLogoOpacity').value/100,w=c.width*pct,h=w/sw*sh,pad=c.width*.028,pos=$h('#rawLogoPos').value;let px=pad,py=pad;if(pos.includes('right'))px=c.width-pad-w;if(pos.includes('bottom'))py=c.height-pad-h;if(pos==='bottom-center')px=(c.width-w)/2;x.save();x.globalAlpha=op;x.drawImage(src,px,py,w,h);x.restore()}
   async function encodeTarget(src,mime,targetMb){let c=src,q=.96,target=targetMb?targetMb*1024*1024:0;const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg';for(let pass=0;pass<7;pass++){let blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('Export fallito')),mime,mime==='image/png'?undefined:q));if(!target||blob.size<=target*1.05)return{blob,ext};if(mime!=='image/png'&&q>.58){q=Math.max(.56,q-.08);continue}const scale=clamp(Math.sqrt(target/blob.size)*.97,.60,.95),n=document.createElement('canvas');n.width=Math.max(480,Math.round(c.width*scale));n.height=Math.max(480,Math.round(c.height*scale));n.getContext('2d').drawImage(c,0,0,n.width,n.height);c=n;q=.90}const blob=await new Promise(r=>c.toBlob(r,mime,mime==='image/png'?undefined:.74));return{blob,ext}}
   async function convertRawItem(item,i){setRawStatus(i,isRaw(item.file)?'Sviluppo RAW…':'Preparo foto…',12);let c;if(isRaw(item.file))c=await decodeRawCanvas(item.file,{useCameraWb:$h('#rawCameraWb').checked});else{const im=await loadImgFromFile(item.file);c=imgToCanvas(im)}setRawStatus(i,item.gradeApplied?'Applico color pro…':'Preparo resa…',48);if(item.gradeApplied)c=applyRawGrade(c,item.grade);c=scaledCanvas(c,+$h('#rawMaxSide').value||0);setRawStatus(i,'Logo / output…',68);applyLogo(c);const targetSel=$h('#rawTargetMb').value,targetMb=targetSel==='same'?(item.file.size/1048576):(+targetSel||0),out=await encodeTarget(c,$h('#rawOutFormat').value,targetMb);setRawStatus(i,`${(out.blob.size/1048576).toFixed(2)} MB${c.dataset?.rawFallback==='embedded-jpeg'?' · preview RAW':''}`,100);return out}
   $h('#rawExportZip').onclick=async()=>{if(!rawQueue.length)return alert('Carica prima almeno una foto.');const btn=$h('#rawExportZip');btn.disabled=true;btn.textContent='CONVERTO…';try{const JSZip=await ensureZip(),zip=new JSZip();for(let i=0;i<rawQueue.length;i++){try{const out=await convertRawItem(rawQueue[i],i),base=rawQueue[i].file.name.replace(/\.[^.]+$/,'');zip.file(`${String(i+1).padStart(3,'0')}_${base}.${out.ext}`,out.blob)}catch(e){console.error(e);setRawStatus(i,'Errore: '+readableError(e,'conversione non riuscita'),100)}}btn.textContent='CREO ZIP…';downloadBlob(await zip.generateAsync({type:'blob'}),'theta_raw_export.zip')}finally{btn.disabled=false;btn.textContent='ESPORTA ZIP'}};
