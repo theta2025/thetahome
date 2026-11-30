@@ -181,5 +181,28 @@ footer{padding:28px 0 40px;font-size:13px}
  <div><a href="https://www.thetafilmfestival.it" target="_top" rel="noopener">thetafilmfestival.it</a></div>
 </div></footer>
 </main>
+<script>
+/* Adattamento automatico dell'altezza quando la pagina è incorporata in Tilda. */
+(function(){
+  var scheduled=false;
+  function reportHeight(){
+    if(scheduled)return;
+    scheduled=true;
+    requestAnimationFrame(function(){
+      scheduled=false;
+      var h=Math.ceil(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));
+      if(window.parent!==window)window.parent.postMessage({type:'theta-release-2026-height',height:h},'*');
+    });
+  }
+  window.addEventListener('load',reportHeight);
+  window.addEventListener('resize',reportHeight);
+  window.addEventListener('message',function(e){
+    if(e.source===window.parent&&e.data&&e.data.type==='theta-release-2026-measure')reportHeight();
+  });
+  if('ResizeObserver' in window)new ResizeObserver(reportHeight).observe(document.body);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reportHeight);
+  reportHeight();
+})();
+</script>
 </body>
 </html>
