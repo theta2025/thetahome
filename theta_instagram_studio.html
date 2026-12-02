@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>THETA Studio 10.0 · Social · RAW · Video</title>
+<title>THETA Studio 10.1 · Social · RAW · Video</title>
 <meta name="theme-color" content="#17193d" />
 <style>
 @font-face{
@@ -153,7 +153,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 
 <div id="thetaHubLauncher">
   <section class="hub-home">
-    <div class="hub-top"><div class="hub-brand">THETA STUDIO<small>PHOTO · RAW · VIDEO</small></div><div style="font-size:9px;letter-spacing:.15em;color:#c5d3e8;font-weight:900" data-studio-version>V10.0 · FESTIVAL TOOLKIT</div></div>
+    <div class="hub-top"><div class="hub-brand">THETA STUDIO<small>PHOTO · RAW · VIDEO</small></div><div style="font-size:9px;letter-spacing:.15em;color:#c5d3e8;font-weight:900" data-studio-version>V10.1 · FESTIVAL TOOLKIT</div></div>
     <div class="hub-title"><h1>COSA<br>CREIAMO?</h1><p>Un unico accesso per il Social Studio, la conversione RAW in batch e il nuovo editor video. Tutto lavora localmente nel browser: i file restano sul dispositivo salvo le librerie tecniche necessarie.</p></div>
     <div class="hub-grid">
       <button class="hub-card" data-open-workspace="editor"><span class="hub-no">01 · SOCIAL</span><h2>SOCIAL<br>STUDIO</h2><p>L’editor foto e caroselli costruito finora, con Story 3 foto, color, texture, preset, maschere e motion.</p><span class="go">APRI EDITOR →</span></button>
@@ -298,7 +298,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 
       <div class="group" id="cropGroup">
         <div class="group-head"><h3>03 · FORMATO / CROP</h3><span class="mini">layout</span></div>
-        <div class="field"><label>Formato</label><select id="format"><option value="4:5">Instagram Post · 4:5 · 1080×1350</option><option value="1:1">Quadrato · 1:1 · 1080×1080</option><option value="9:16">Stories / Reels · 9:16 · 1080×1920</option><option value="16:9">Orizzontale · 16:9 · 1920×1080</option><option value="3:4">Verticale · 3:4 · 1080×1440</option><option value="3:2">Post orizzontale · 3:2 · 1800×1200</option></select></div>
+        <div class="field"><label>Formato</label><select id="format"><option value="original">Originale foto · ogni foto mantiene il suo rapporto</option><option value="4:5">Instagram Post · 4:5 · 1080×1350</option><option value="1:1">Quadrato · 1:1 · 1080×1080</option><option value="9:16">Stories / Reels · 9:16 · 1080×1920</option><option value="16:9">Orizzontale · 16:9 · 1920×1080</option><option value="3:4">Verticale · 3:4 · 1080×1440</option><option value="3:2">Post orizzontale · 3:2 · 1800×1200</option></select></div>
         <div class="field"><label>Adattamento</label><select id="fit"><option value="cover">Riempi / crop</option><option value="contain">Foto intera</option></select></div>
         <div class="scope-inline"><span class="scope-label">Applica a</span><div class="segment"><button data-photo-scope="single" class="active">QUESTA</button><button data-photo-scope="all">TUTTE</button></div></div>
         <p class="note">Formato e adattamento sono del progetto; l’interruttore qui sotto vale per zoom, rotazione e posizione della foto.</p>
@@ -543,7 +543,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
   const blankSlide=(img=null,name='')=>({img,name,fx:defaultFx()});
   const active=()=>slides[current]||blankSlide();
   const activeFx=()=>ensureFx(active());
-  const formatSize=()=>formats[state.format]||formats['4:5'];
+  const formatSize=(index=current)=>{if(state.format==='original'){const sl=slides[index]||slides[current],im=sl?.img;if(im){const sw=im.naturalWidth||im.width||1080,sh=im.naturalHeight||im.height||1350,maxSide=1800,k=maxSide/Math.max(sw,sh);return[Math.max(320,Math.round(sw*k)),Math.max(320,Math.round(sh*k))]}return formats['4:5']}return formats[state.format]||formats['4:5']};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const hexToRgb=hex=>{const h=(hex||'#000000').replace('#','');const n=parseInt(h,16)||0;return[(n>>16)&255,(n>>8)&255,n&255]};
   const rgba=(hex,a)=>{const[r,g,b]=hexToRgb(hex);return`rgba(${r},${g},${b},${a})`};
@@ -757,7 +757,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
     if(fx.tintTextureType==='newsprint'){for(let y=0;y<H+9;y+=9){for(let x=0;x<totalW+9;x+=9){const rr=1.2+((x+y)%5)*.38;c.fillStyle=rgba(tint,strongA*.72);c.beginPath();c.arc(x+(y%18?3:0),y,rr,0,Math.PI*2);c.fill()}}}
     if(fx.tintTextureType==='folds'){c.strokeStyle=rgba(tint,strongA*.78);c.lineWidth=2+strength*3;c.beginPath();c.moveTo(totalW*.28,0);c.lineTo(totalW*.31,H);c.moveTo(totalW*.64,0);c.lineTo(totalW*.60,H);c.stroke();const g=c.createLinearGradient(0,0,totalW,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.275,rgba('#ffffff',.05+.22*strength));g.addColorStop(.305,rgba('#000000',.05+.24*strength));g.addColorStop(.595,rgba('#ffffff',.04+.16*strength));g.addColorStop(.64,rgba('#000000',.04+.22*strength));g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,totalW,H)}
     if(fx.tintTextureType==='halftone'){for(let y=0;y<H+12;y+=12){for(let x=0;x<totalW+12;x+=12){const rr=1.5+((x*y)%5)*.48;c.fillStyle=rgba(tint,strongA*.58);c.beginPath();c.arc(x+(y%24?3:0),y,rr,0,Math.PI*2);c.fill()}}}
-    if(fx.tintTextureType==='grain'){for(let i=0;i<5200;i++){const x=(i*41.3)%totalW,y=(i*210.0)%H;c.fillStyle=rgba(i%2?'#ffffff':tint,baseA*(.22+(i%7)*.07));c.fillRect(x,y,1+(i%2),1+(i%2))}}
+    if(fx.tintTextureType==='grain'){for(let i=0;i<5200;i++){const x=(i*41.3)%totalW,y=(i*210.1)%H;c.fillStyle=rgba(i%2?'#ffffff':tint,baseA*(.22+(i%7)*.07));c.fillRect(x,y,1+(i%2),1+(i%2))}}
     c.restore()}
   function drawTexture(c,W,H){if(!state.texture)return;c.save();c.globalAlpha=.045;for(let i=0;i<520;i++){const x=(i*137.51)%W,y=(i*83.17)%H,s=(i%3)+1;c.fillStyle=i%2?'#fff':'#000';c.fillRect(x,y,s,s)}c.restore()}
   function drawPhotoRect(c,slide,x,y,w,h,timeSec=0,quality='preview',slideIndex=current,totalCount=Math.max(1,slides.length),storySlot=0){const fx=ensureFx(slide);const base=ease(pingPong(timeSec+storySlot*1.35,6));let motionZoom=1,pan=0;if(['zoom','mixed'].includes(state.motion)){motionZoom=storySlot===1?1.09-(base*.07):1+(base*(storySlot===2?.04:.08))}if(['pan','mixed','zoom'].includes(state.motion)){pan=(storySlot===0?Math.sin((timeSec/12)*Math.PI*2):storySlot===1?-Math.sin((timeSec/12)*Math.PI*2):Math.cos((timeSec/11)*Math.PI*2))*.045;} const baseSource=buildMixerSource(slide,quality),source=buildReliableBlurSource(baseSource,slide,quality,fx.blur);const fitRect=coverRect(source,w,h,state.fit,fx.zoom*motionZoom);const maxDx=Math.max(w,fitRect.w)*.27,maxDy=Math.max(h,fitRect.h)*.27;const rr=state.storyBorder?Math.min(w,h)*.05:0,cx=x+w/2+(fx.x+pan)*maxDx,cy=y+h/2+fx.y*maxDy,rot=fx.rotation*Math.PI/180;c.save();c.beginPath();c.moveTo(x+rr,y);c.arcTo(x+w,y,x+w,y+h,rr);c.arcTo(x+w,y+h,x,y+h,rr);c.arcTo(x,y+h,x,y,rr);c.arcTo(x,y,x+w,y,rr);c.closePath();c.clip();c.translate(cx,cy);c.rotate(rot);c.drawImage(source,-fitRect.w/2,-fitRect.h/2,fitRect.w,fitRect.h);c.restore();const clipBlock=()=>{c.beginPath();c.moveTo(x+rr,y);c.arcTo(x+w,y,x+w,y+h,rr);c.arcTo(x+w,y+h,x,y+h,rr);c.arcTo(x,y+h,x,y,rr);c.arcTo(x,y,x+w,y,rr);c.closePath();c.clip()};if(fx.temperature!==0){c.save();clipBlock();c.globalCompositeOperation='soft-light';c.globalAlpha=Math.abs(fx.temperature)/250;c.fillStyle=fx.temperature>0?'#ff8a38':'#4b7cff';c.fillRect(x,y,w,h);c.restore()}if(fx.tintOpacity>0){c.save();clipBlock();c.globalCompositeOperation=fx.tintBlend||'source-over';c.globalAlpha=fx.tintOpacity/100;c.fillStyle=fx.tintColor;c.fillRect(x,y,w,h);c.restore()}if(fx.tintTextureType&&fx.tintTextureType!=='none'&&(+fx.tintTextureOpacity||0)>0){c.save();clipBlock();c.translate(x,y);drawTintTexture(c,w,h,slideIndex,totalCount,{...fx});c.restore()}c.save();clipBlock();c.restore();drawSubjectBgEffects(c,slide,c.canvas.width,c.canvas.height,fx,cx,cy,fitRect.w,fitRect.h,rot,{x,y,w,h,r:rr});if(fx.darkness>0){c.save();clipBlock();c.fillStyle=`rgba(0,0,0,${fx.darkness/100})`;c.fillRect(x,y,w,h);c.restore()}if(fx.vignette>0){c.save();clipBlock();const g=c.createRadialGradient(x+w/2,y+h/2,Math.min(w,h)*.14,x+w/2,y+h/2,Math.max(w,h)*.64);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${fx.vignette/100*.82})`);c.fillStyle=g;c.fillRect(x,y,w,h);c.restore()} }
@@ -828,7 +828,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 
   function hasAnimatedGraphics(){return state.motion!=='none'||animatedPresets.has(state.style)||state.layers.some(l=>l.visible!==false&&l.animation&&l.animation!=='none')}
   function updateInstagramPreviewChrome(){const total=Math.max(1,slides.length);$('#igCounter').textContent=`${Math.min(previewIndex+1,total)}/${total}`;$('#igPrev').disabled=previewIndex<=0;$('#igNext').disabled=previewIndex>=slides.length-1;$('#igFormatLabel').textContent=state.format==='9:16'?'Anteprima finale · Reel / Story':`Anteprima finale · Post ${state.format}`;const dots=$('#igDots');dots.innerHTML='';if(slides.length>1){slides.forEach((_,i)=>{const d=document.createElement('span');d.className='ig-dot'+(i===previewIndex?' active':'');dots.appendChild(d)})}}
-  function drawInstagramPreview(timeSec=0){if(!slides.length)return;const c=$('#igCanvas'),[W,H]=formatSize();if(c.width!==W||c.height!==H){c.width=W;c.height=H}drawSlide(c.getContext('2d'),previewIndex,W,H,timeSec)}
+  function drawInstagramPreview(timeSec=0){if(!slides.length)return;const c=$('#igCanvas'),[W,H]=formatSize(previewIndex);if(c.width!==W||c.height!==H){c.width=W;c.height=H}drawSlide(c.getContext('2d'),previewIndex,W,H,timeSec)}
   function previewLoop(now){if(!$('#igPreview').classList.contains('show'))return;drawInstagramPreview((now-previewStart)/1000);previewRAF=requestAnimationFrame(previewLoop)}
   function openInstagramPreview(){if(!slides.length){toast('Aggiungi una foto prima di aprire l’anteprima.');return}previewIndex=current;previewStart=performance.now();updateInstagramPreviewChrome();drawInstagramPreview(0);$('#igPreview').classList.add('show');$('#igPreview').setAttribute('aria-hidden','false');cancelAnimationFrame(previewRAF);previewRAF=requestAnimationFrame(previewLoop)}
   function closeInstagramPreview(){cancelAnimationFrame(previewRAF);previewRAF=0;$('#igPreview').classList.remove('show');$('#igPreview').setAttribute('aria-hidden','true')}
@@ -840,7 +840,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
   let igTouchX=null;$('#igMedia').addEventListener('touchstart',e=>{igTouchX=e.touches[0]?.clientX??null},{passive:true});$('#igMedia').addEventListener('touchend',e=>{if(igTouchX==null)return;const x=e.changedTouches[0]?.clientX??igTouchX,dx=x-igTouchX;igTouchX=null;if(Math.abs(dx)>42)moveInstagramPreview(dx<0?1:-1)},{passive:true});
 
   function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1200)}
-  async function canvasBlob(index,type='image/png',quality=.94,timeSec=0){const[W,H]=formatSize(),c=document.createElement('canvas');c.width=W;c.height=H;drawSlide(c.getContext('2d'),index,W,H,timeSec,'export');return new Promise(res=>c.toBlob(res,type,quality))}
+  async function canvasBlob(index,type='image/png',quality=.94,timeSec=0){const[W,H]=formatSize(index),c=document.createElement('canvas');c.width=W;c.height=H;drawSlide(c.getContext('2d'),index,W,H,timeSec,'export');return new Promise(res=>c.toBlob(res,type,quality))}
   async function exportCurrent(type){if(!slides.length){toast('Aggiungi una foto.');return}const ext=type==='image/png'?'png':'jpg';setStatus('Esporto la slide selezionata…',50,true);const blob=await canvasBlob(current,type,state.jpgQuality,0);downloadBlob(blob,`theta_${String(current+1).padStart(2,'0')}.${ext}`);toast('Slide esportata.')}
   async function exportAll(type){if(!slides.length){toast('Aggiungi una foto.');return}await ensureJSZip();const ext=type==='image/png'?'png':'jpg',zip=new JSZip();for(let i=0;i<slides.length;i++){setStatus(`Esporto ${i+1} / ${slides.length}…`,(i/slides.length)*90,true);zip.file(`theta_${String(i+1).padStart(2,'0')}.${ext}`,await canvasBlob(i,type,state.jpgQuality,0))}downloadBlob(await zip.generateAsync({type:'blob'}),`theta_social_${state.format.replace(':','x')}_${ext}.zip`);toast('Sequenza esportata.')}
   $('#pngBtn').onclick=()=>exportCurrent('image/png');$('#jpgBtn').onclick=()=>exportCurrent('image/jpeg');$('#zipPngBtn').onclick=()=>exportAll('image/png');$('#zipJpgBtn').onclick=()=>exportAll('image/jpeg');$('#exportQuick').onclick=()=>exportCurrent('image/png');
@@ -994,7 +994,7 @@ canvas#stage{display:block;max-width:min(60vw,790px);max-height:calc(100vh - var
 <script id="thetaHubScript">
 (() => {
   const $h=s=>document.querySelector(s), $$h=s=>[...document.querySelectorAll(s)];
-  const THETA_STUDIO_VERSION='10.0';
+  const THETA_STUDIO_VERSION='10.1';
   document.title=`THETA Studio ${THETA_STUDIO_VERSION} · Social · RAW · Video`;
   document.querySelectorAll('[data-studio-version]').forEach(el=>el.textContent=`V${THETA_STUDIO_VERSION} · FESTIVAL TOOLKIT`);
   const RAW_EXT=new Set(['arw','dng','cr2','cr3','nef','rw2','orf','raf','raw']);
