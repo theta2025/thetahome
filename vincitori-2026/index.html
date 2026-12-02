@@ -97,6 +97,7 @@ html body h1,html body h2,html body h3,html body h4,html body .film-title,html b
 #film-dialog #motivation-title{margin-top:28px!important;margin-bottom:12px!important}
 @media(max-width:700px){#film-dialog .modal-grid{display:block;overflow-y:auto;max-height:calc(100dvh - var(--theta-menu-clearance) - 16px)}#film-dialog .modal-art{height:auto!important;max-height:34dvh!important}#film-dialog .modal-art img{max-height:34dvh!important;height:auto!important}#film-dialog .modal-content{overflow:visible!important;max-height:none!important;padding:22px 20px 30px!important}#film-dialog .modal-close{right:10px!important;top:10px!important}}
 </style>
+<style>.photo-archive-bar{display:flex;justify-content:flex-end;margin:0 0 14px}.photo-archive-link{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid #333788;border-radius:4px;background:#333788;color:#fff!important;text-decoration:none!important;font:600 12px/1.3 var(--sans);letter-spacing:.08em;transition:background .2s,transform .2s}.photo-archive-link:hover{background:#24285e;transform:translateY(-1px)}.photo-archive-link:focus-visible{outline:2px solid #D73527;outline-offset:3px}@media(max-width:700px){.photo-archive-bar{justify-content:center}.photo-archive-link{min-height:44px;box-sizing:border-box}}</style>
 </head>
 <body>
 <a class="skip-link" href="#catalog">Vai al catalogo / Skip to catalogue</a>
@@ -115,6 +116,7 @@ html body h1,html body h2,html body h3,html body h4,html body .film-title,html b
 <div><span aria-label="Catalogo" id="catalog-title"></span></div>
 <div class="summary-counters" hidden=""><div><strong id="film-count">85</strong><small data-i18n="finalists">CANDIDATURE</small></div><div><strong id="category-count">12</strong><small data-i18n="categories">CATEGORIE</small></div></div>
 </div>
+<div class="photo-archive-bar"><a class="photo-archive-link" href="https://www.thetafilmfestival.it/archiviofoto5edizione" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>ARCHIVIO FOTO</span><span aria-hidden="true">↗</span></a></div>
 <div class="toolbar">
 <div class="search-wrap"><svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg><input aria-label="Cerca titoli" autocomplete="off" id="search" placeholder="Cerca un titolo, un autore..." type="search"/><kbd>/</kbd></div>
 <button class="reset-btn" data-i18n="clear" hidden="" id="reset-btn" type="button">Cancella filtri <span aria-hidden="true">×</span></button>
