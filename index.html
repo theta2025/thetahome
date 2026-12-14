@@ -597,8 +597,29 @@
     @media (max-width: 1100px){
       .theta-hero__main{grid-template-columns:1fr;gap:34px;}
       .theta-hero__right{max-width:700px;}
-      .theta-hero-support{grid-template-columns:repeat(3,minmax(0,1fr));}
-      .theta-hero-support__group:nth-child(4){border-left:0;padding-left:0;}
+
+      /* iPad / tablet: patrocini tutti affiancati, poi i 4 gruppi su una riga */
+      .theta-hero-support{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;}
+      .theta-hero-support__group:first-child{grid-column:1 / -1;padding-right:0;}
+      .theta-hero-support__group:first-child .theta-hero-support__logos{
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+        gap:24px;
+      }
+      .theta-hero-support__group:first-child .theta-hero-support__item{
+        flex:0 1 auto;
+      }
+      .theta-hero-support__group:first-child .theta-hero-support__item img{
+        max-width:190px;
+        max-height:54px;
+      }
+      .theta-hero-support__group:nth-child(2){border-left:0;padding-left:0;}
+      .theta-hero-support__group:nth-child(3),
+      .theta-hero-support__group:nth-child(4),
+      .theta-hero-support__group:nth-child(5){
+        border-left:1px solid rgba(255,255,255,.10);
+        padding-left:14px;
+      }
       .theta-gif-band__shape{min-height:360px;clip-path:polygon(0 8%, 8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%);}
       .theta-gif-band__content{min-height:360px;}
     }
@@ -1103,7 +1124,7 @@
         <div class="theta-hero__right">
           <div class="theta-kicker theta-hero__eyebrow">Festival internazionale dell’opera breve</div>
           <a class="theta-btn theta-btn--solid theta-hero__mobile-booking" href="https://filmfreeway.com/Thetashortfilmfestival" target="_blank" rel="noopener">ISCRIVITI</a>
-          <h1 class="theta-hero__title" id="theta-hero-title">Il cinema breve,<br>al centro.</h1>
+          <h1 class="theta-hero__title" id="theta-hero-title">Il festival<br>dell’opera breve</h1>
           <p class="theta-hero__intro"><strong>Theta Film Festival</strong> è un festival internazionale dedicato all’opera breve. Tra cinema, arti visive, giuria itinerante e incontri, costruisce uno spazio vivo tra autori, pubblico e territorio.</p>
           <div class="theta-hero__actions">
             <a class="theta-btn theta-btn--solid" href="https://filmfreeway.com/Thetashortfilmfestival" target="_blank" rel="noopener">ISCRIVITI</a>
