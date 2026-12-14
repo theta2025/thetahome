@@ -598,31 +598,81 @@
       .theta-hero__main{grid-template-columns:1fr;gap:34px;}
       .theta-hero__right{max-width:700px;}
 
-      /* iPad / tablet: patrocini tutti affiancati, poi i 4 gruppi su una riga */
-      .theta-hero-support{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;}
-      .theta-hero-support__group:first-child{grid-column:1 / -1;padding-right:0;}
-      .theta-hero-support__group:first-child .theta-hero-support__logos{
-        flex-wrap:nowrap;
-        justify-content:flex-start;
-        gap:24px;
+      /* Tablet/iPad: layout anti-sovrapposizione */
+      .theta-hero-support{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:24px 24px;
       }
+
+      .theta-hero-support__group{
+        min-width:0;
+        padding-right:0;
+      }
+
+      .theta-hero-support__group:not(:first-child){
+        border-left:0;
+        padding-left:0;
+      }
+
+      .theta-hero-support__group:first-child{
+        grid-column:1 / -1;
+      }
+
+      .theta-hero-support__logos,
+      .theta-hero-support__group:first-child .theta-hero-support__logos{
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        justify-content:flex-start;
+        gap:14px 18px;
+        min-width:0;
+      }
+
+      .theta-hero-support__item,
       .theta-hero-support__group:first-child .theta-hero-support__item{
         flex:0 1 auto;
+        min-width:0;
+        max-width:100%;
       }
+
+      .theta-hero-support__item img,
       .theta-hero-support__group:first-child .theta-hero-support__item img{
-        max-width:190px;
+        display:block;
+        width:auto;
+        height:auto;
+        max-width:100%;
+        object-fit:contain;
+      }
+
+      .theta-hero-support__logos--patrocinio .theta-hero-support__item{
+        max-width:31%;
+      }
+
+      .theta-hero-support__logos--patrocinio .theta-hero-support__item img{
+        max-width:100%;
         max-height:54px;
       }
-      .theta-hero-support__group:nth-child(2){border-left:0;padding-left:0;}
+
+      .theta-hero-support__group:nth-child(2),
       .theta-hero-support__group:nth-child(3),
       .theta-hero-support__group:nth-child(4),
       .theta-hero-support__group:nth-child(5){
-        border-left:1px solid rgba(255,255,255,.10);
-        padding-left:14px;
+        border-top:1px solid rgba(255,255,255,.10);
+        padding-top:18px;
       }
+
       .theta-gif-band__shape{min-height:360px;clip-path:polygon(0 8%, 8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%);}
       .theta-gif-band__content{min-height:360px;}
     }
+    @media (max-width: 900px) and (min-width: 761px){
+      .theta-hero-support__logos--patrocinio .theta-hero-support__item{
+        max-width:30%;
+      }
+      .theta-hero-support__logos--patrocinio .theta-hero-support__item img{
+        max-height:48px;
+      }
+    }
+
     @media (max-width: 760px){
       .theta-hero{padding:112px 0 48px !important;}
       .theta-hero__main{gap:26px;}
@@ -1122,7 +1172,7 @@
         </div>
 
         <div class="theta-hero__right">
-          <div class="theta-kicker theta-hero__eyebrow">Festival internazionale dell’opera breve</div>
+          
           <a class="theta-btn theta-btn--solid theta-hero__mobile-booking" href="https://filmfreeway.com/Thetashortfilmfestival" target="_blank" rel="noopener">ISCRIVITI</a>
           <h1 class="theta-hero__title" id="theta-hero-title">Il festival<br>dell’opera breve</h1>
           <p class="theta-hero__intro"><strong>Theta Film Festival</strong> è un festival internazionale dedicato all’opera breve. Tra cinema, arti visive, giuria itinerante e incontri, costruisce uno spazio vivo tra autori, pubblico e territorio.</p>
