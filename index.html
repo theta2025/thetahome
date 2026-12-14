@@ -571,7 +571,35 @@
     .theta-hero-support__group:not(:first-child){border-left:1px solid rgba(255,255,255,.10);padding-left:18px;}
     .theta-hero-support__label{font-family:var(--arial);font-size:10px;line-height:1.15;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.56);min-height:12px;display:flex;align-items:flex-start;}
     .theta-hero-support__group--cultural,
-    .theta-hero-support__group--cinema{align-self:start;}
+    .theta-hero-support__group--cinema{
+      align-self:start;
+      display:grid;
+      grid-template-rows:auto 1fr;
+      align-content:start;
+      gap:12px;
+      margin:0;
+    }
+
+    .theta-hero-support__group--cultural .theta-hero-support__label,
+    .theta-hero-support__group--cinema .theta-hero-support__label{
+      min-height:12px;
+      margin:0;
+      padding:0;
+      font-family:var(--arial);
+      font-size:10px;
+      line-height:1.15;
+      font-weight:900;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.56);
+    }
+
+    .theta-hero-support__group--cultural .theta-hero-support__logos,
+    .theta-hero-support__group--cinema .theta-hero-support__logos{
+      margin:0;
+      padding:0;
+      align-items:center;
+    }
     .theta-hero-support__group--cultural .theta-hero-support__label,
     .theta-hero-support__group--cinema .theta-hero-support__label{font-family:var(--arial);font-size:10px;line-height:1.15;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.56);margin:0;padding:0;}
     .theta-hero-support__logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;}
@@ -702,6 +730,28 @@
     }
 
     @media (max-width: 760px){
+      .theta-hero-support__group--cultural,
+      .theta-hero-support__group--cinema{
+        display:grid;
+        grid-template-rows:auto 1fr;
+        gap:10px;
+        margin:0;
+      }
+
+      .theta-hero-support__group--cultural .theta-hero-support__label,
+      .theta-hero-support__group--cinema .theta-hero-support__label{
+        min-height:12px;
+        margin:0;
+        padding:0;
+        font-family:var(--arial);
+        font-size:10px;
+        line-height:1.15;
+        font-weight:900;
+        letter-spacing:.18em;
+        text-transform:uppercase;
+        text-align:left;
+      }
+
       .theta-hero{padding:112px 0 48px !important;}
       .theta-hero__main{gap:26px;}
       .theta-wordmark--hero img{width:min(360px,100%);}
