@@ -569,7 +569,11 @@
     .theta-hero-support{display:grid;grid-template-columns:1.15fr 1fr 1.15fr .8fr .8fr;gap:16px;border-top:1px solid rgba(255,255,255,.15);padding-top:24px;}
     .theta-hero-support__group{display:flex;flex-direction:column;gap:12px;padding-right:12px;min-height:100%;}
     .theta-hero-support__group:not(:first-child){border-left:1px solid rgba(255,255,255,.10);padding-left:18px;}
-    .theta-hero-support__label{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.56);}
+    .theta-hero-support__label{font-family:var(--arial);font-size:10px;line-height:1.15;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.56);min-height:12px;display:flex;align-items:flex-start;}
+    .theta-hero-support__group--cultural,
+    .theta-hero-support__group--cinema{align-self:start;}
+    .theta-hero-support__group--cultural .theta-hero-support__label,
+    .theta-hero-support__group--cinema .theta-hero-support__label{font-family:var(--arial);font-size:10px;line-height:1.15;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.56);margin:0;padding:0;}
     .theta-hero-support__logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;}
     .theta-hero-support__item{display:flex;align-items:center;justify-content:flex-start;min-height:42px;text-decoration:none;}
     .theta-hero-support__item img{display:block;width:auto;height:auto;max-height:42px;max-width:156px;object-fit:contain;filter:none;opacity:.96;}
@@ -659,6 +663,30 @@
       .theta-hero-support__group:nth-child(5){
         border-top:1px solid rgba(255,255,255,.10);
         padding-top:18px;
+      }
+
+      .theta-hero-support__group--cultural,
+      .theta-hero-support__group--cinema{
+        display:grid;
+        grid-template-rows:auto 1fr;
+        align-content:start;
+        gap:12px;
+        margin:0;
+        padding-top:18px;
+      }
+
+      .theta-hero-support__group--cultural .theta-hero-support__label,
+      .theta-hero-support__group--cinema .theta-hero-support__label{
+        min-height:12px;
+        margin:0;
+        padding:0;
+      }
+
+      .theta-hero-support__group--cultural .theta-hero-support__logos,
+      .theta-hero-support__group--cinema .theta-hero-support__logos{
+        margin:0;
+        padding:0;
+        align-items:center;
       }
 
       .theta-gif-band__shape{min-height:360px;clip-path:polygon(0 8%, 8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%);}
@@ -1215,13 +1243,13 @@
             <a class="theta-hero-support__item theta-hero-support__item--british theta-hero-support__item--cta" href="https://britishinternationalcentre.it/" target="_blank" rel="noopener" aria-label="British International Centre"><img src="https://static.tildacdn.net/tild3331-3466-4132-b439-643939623437/image001.jpg" alt="British School"><span class="theta-logo-hover-note">SCOPRI DI PIÙ</span></a>
           </div>
         </div>
-        <div class="theta-hero-support__group">
+        <div class="theta-hero-support__group theta-hero-support__group--cultural">
           <div class="theta-hero-support__label">Cultural Partner</div>
           <div class="theta-hero-support__logos">
             <a class="theta-hero-support__item" href="https://comicon.it/" target="_blank" rel="noopener"><img src="https://www.vivoanapoli.it/vncd/uploads/2015/11/comicon.png" alt="COMICON"></a>
           </div>
         </div>
-        <div class="theta-hero-support__group">
+        <div class="theta-hero-support__group theta-hero-support__group--cinema">
           <div class="theta-hero-support__label">Cinema</div>
           <div class="theta-hero-support__logos">
             <a class="theta-hero-support__item" href="https://www.thespacecinema.it/" target="_blank" rel="noopener"><img src="https://www.thespacecinema.it/-/media/the-space-cinema/header-e-footer/logo-header/space_cinema_header.png?h=557&iar=0&w=1920&rev=9d9d90fd438641e892f834e164ba1f98" alt="The Space Cinema"></a>
